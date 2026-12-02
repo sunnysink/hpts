@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Capricorn Season Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  color-scheme: light;
+  --bg: #F6F6F2; --bg2: #EEF1EC; --bg3: #E3E9E4; --bg-warm: #F3F2EC;
+  --ink: #1D2622; --ink-dim: #3F4D47; --ink-faint: #66736D;
+  --wine-deep: #1C3A31; --wine: #2F5D4E; --wine-lt: #46806C; --wine-dk: #13261F;
+  --rose: #7F9A8E; --rose-lt: #D5E0D9; --rose-bg: #E6EDE8;
+  --gold: #C89B3C; --gold-lt: #E8CE73; --gold-dk: #A67F26;
+  --blush: #E1E6EA; --blush-dk: #7D8E9C;
+  --sage: #A8B8A0; --sage-dk: #7A8B72;
+  --serif: 'Cormorant Garamond', 'Hoefler Text', Georgia, serif;
+  --sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 22px; --radius-pill: 30px;
+  --shadow-card: 0 2px 8px rgba(47,93,78,0.05), 0 8px 32px rgba(127,154,142,0.10);
+  --shadow-elevated: 0 4px 16px rgba(47,93,78,0.08), 0 16px 48px rgba(127,154,142,0.15);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink); background: linear-gradient(180deg, var(--bg2) 0%, var(--bg3) 35%, var(--bg-warm) 100%); min-height: 100vh; }
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 260px; min-width: 260px; background: rgba(248,248,244,0.9); backdrop-filter: blur(20px); border-right: 1px solid rgba(47,93,78,0.1); padding: 2rem 0; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow-y: auto; }
+.sidebar-brand { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid rgba(127,154,142,0.25); margin-bottom: 1rem; }
+.sidebar-brand-label { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wine); margin-bottom: 0.35rem; }
+.sidebar-brand-title { font-family: var(--serif); font-size: 1.4rem; font-style: italic; font-weight: 400; color: var(--wine-deep); line-height: 1.25; }
+.sidebar-brand-sub { font-family: var(--sans); font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.25rem; font-weight: 500; }
+.sidebar nav { flex: 1; padding: 0.5rem 0; }
+.nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1.5rem; font-family: var(--sans); font-size: 0.8rem; font-weight: 400; color: var(--ink-dim); cursor: pointer; border: none; background: none; width: 100%; text-align: left; transition: all 0.3s var(--ease); position: relative; letter-spacing: 0.01em; }
+.nav-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--wine), var(--gold)); opacity: 0; border-radius: 0 2px 2px 0; transition: opacity 0.3s var(--ease); }
+.nav-item:hover { color: var(--wine); background: rgba(47,93,78,0.05); }
+.nav-item.active { color: var(--wine); font-weight: 500; background: rgba(47,93,78,0.07); }
+.nav-item.active::before { opacity: 1; }
+.nav-icon { font-size: 1rem; width: 1.4rem; text-align: center; flex-shrink: 0; }
+.main-content { flex: 1; margin-left: 260px; padding: 3rem; max-width: 100%; overflow-x: hidden; }
+.page { display: none; max-width: 740px; margin: 0 auto; animation: fadeIn 0.5s var(--ease); }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.section-label { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wine); margin-bottom: 0.75rem; }
+h1 { font-family: var(--serif); font-size: 2.5rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--wine-deep); margin-bottom: 1rem; }
+h2 { font-family: var(--serif); font-size: 1.875rem; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--wine-deep); margin-bottom: 1rem; }
+h3 { font-family: var(--serif); font-size: 1.375rem; font-weight: 600; line-height: 1.35; color: var(--wine); margin-bottom: 0.75rem; }
+p { margin-bottom: 1rem; }
+.hero { text-align: center; padding: 3rem 0 2rem; }
+.hero-orb-container { position: relative; width: 180px; height: 180px; margin: 0 auto 2rem; }
+.hero-orb { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(232,206,115,0.75) 0%, rgba(127,154,142,0.55) 40%, rgba(47,93,78,0.2) 75%, transparent 100%); animation: breathe 6s var(--ease) infinite; box-shadow: 0 0 40px rgba(127,154,142,0.35), 0 0 80px rgba(232,206,115,0.18); }
+.hero-orb-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 155px; height: 155px; border-radius: 50%; border: 1px solid rgba(200,155,60,0.3); animation: breathe 6s var(--ease) infinite; animation-delay: -0.5s; }
+.hero-orb-ring-outer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 175px; height: 175px; border-radius: 50%; border: 1px dashed rgba(127,154,142,0.35); animation: rotateSlow 40s linear infinite; }
+@keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
+@keyframes rotateSlow { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.hero h1 { font-size: 2.9rem; margin-bottom: 0.6rem; font-style: italic; }
+.hero-subtitle { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wine); font-weight: 500; margin-bottom: 0.5rem; }
+.hero-dates { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--gold-dk); }
+.divider { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(47,93,78,0.15) 20%, rgba(200,155,60,0.25) 50%, rgba(127,154,142,0.2) 80%, transparent 100%); border: none; margin: 2.5rem 0; }
+.card { background: rgba(248,248,244,0.75); backdrop-filter: blur(20px); border: 1px solid rgba(127,154,142,0.25); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-card); margin-bottom: 1.5rem; transition: all 0.4s var(--ease); }
+.card:hover { box-shadow: var(--shadow-elevated); border-color: rgba(127,154,142,0.4); }
+.card-rose { background: linear-gradient(135deg, rgba(213,224,217,0.25) 0%, rgba(248,248,244,0.85) 100%); border-color: rgba(127,154,142,0.3); }
+.card-wine { background: linear-gradient(135deg, rgba(47,93,78,0.08) 0%, rgba(248,248,244,0.85) 100%); border-color: rgba(47,93,78,0.15); }
+.card-gold { background: linear-gradient(135deg, rgba(232,206,115,0.15) 0%, rgba(248,248,244,0.85) 100%); border-color: rgba(200,155,60,0.25); }
+.card-blush { background: linear-gradient(135deg, rgba(225,230,234,0.3) 0%, rgba(248,248,244,0.85) 100%); border-color: rgba(125,142,156,0.2); }
+.card h3 { color: var(--wine); }
+.vibration-row { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.vibration-card { flex: 1; min-width: 260px; padding: 1.25rem; border-radius: var(--radius-md); text-align: center; }
+.vibration-card.higher { background: linear-gradient(135deg, rgba(232,206,115,0.15) 0%, rgba(127,154,142,0.10) 100%); border: 1px solid rgba(200,155,60,0.25); }
+.vibration-card.lower { background: linear-gradient(135deg, rgba(213,224,217,0.20) 0%, rgba(225,230,234,0.15) 100%); border: 1px solid rgba(127,154,142,0.25); }
+.vibration-label { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem; }
+.vibration-card.higher .vibration-label { color: var(--gold-dk); }
+.vibration-card.lower .vibration-label { color: var(--wine); }
+.vibration-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.vibration-tag { font-family: var(--sans); font-size: 0.75rem; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); font-weight: 500; }
+.vibration-card.higher .vibration-tag { background: rgba(232,206,115,0.22); color: var(--gold-dk); }
+.vibration-card.lower .vibration-tag { background: rgba(127,154,142,0.22); color: var(--wine); }
+.sign-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.sign-item { text-align: center; padding: 1rem; border-radius: var(--radius-md); background: rgba(127,154,142,0.10); border: 1px solid rgba(127,154,142,0.18); }
+.sign-item-icon { font-size: 1.5rem; margin-bottom: 0.4rem; color: var(--gold-dk); }
+.sign-item-label { font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.sign-item-value { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--wine-deep); }
+.mantra-display { text-align: center; padding: 1.75rem; margin: 1.5rem 0; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(47,93,78,0.08) 0%, rgba(232,206,115,0.12) 100%); border: 1px solid rgba(47,93,78,0.12); }
+.mantra-label { font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; }
+.mantra-text { font-family: var(--serif); font-size: 1.9rem; font-style: italic; color: var(--wine); }
+.journal-area { width: 100%; min-height: 120px; padding: 1.25rem; font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink); background: rgba(248,248,244,0.8); border: 1.5px solid rgba(127,154,142,0.3); border-radius: var(--radius-md); resize: vertical; transition: all 0.3s var(--ease); }
+.journal-area::placeholder { color: var(--rose); font-style: italic; }
+.journal-area:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(47,93,78,0.10); }
+.save-indicator { font-family: var(--sans); font-size: 0.75rem; color: var(--sage-dk); margin-top: 0.5rem; opacity: 0; transition: opacity 0.4s ease; }
+.save-indicator.visible { opacity: 1; }
+.prompt-block { margin-bottom: 1.75rem; }
+.prompt-question { font-family: var(--serif); font-size: 1.05rem; font-style: italic; color: var(--wine-deep); padding: 0.6rem 1rem; background: rgba(47,93,78,0.05); border-left: 3px solid var(--wine); border-radius: 0; margin-bottom: 0.75rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+.value-entry, .task-entry { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+.value-num { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--gold-dk); min-width: 1.5rem; text-align: center; }
+.task-check { width: 18px; height: 18px; border: 1.5px solid rgba(127,154,142,0.5); border-radius: 4px; cursor: pointer; flex-shrink: 0; background: rgba(248,248,244,0.6); accent-color: var(--wine); }
+.value-input, .task-input { flex: 1; padding: 0.55rem 0.85rem; font-family: var(--sans); font-size: 14px; color: var(--ink); background: rgba(248,248,244,0.6); border: none; border-bottom: 1.5px solid rgba(127,154,142,0.35); transition: all 0.3s var(--ease); }
+.value-input::placeholder, .task-input::placeholder { color: var(--rose); font-style: italic; font-size: 0.82rem; }
+.value-input:focus, .task-input:focus { outline: none; border-bottom-color: var(--wine); background: rgba(248,248,244,0.9); }
+.task-input.aligned { color: var(--gold-dk); font-weight: 500; }
+.peace-box { padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; border: 1px solid rgba(127,154,142,0.25); }
+.peace-box.brings { background: linear-gradient(135deg, rgba(232,206,115,0.10) 0%, rgba(127,154,142,0.06) 100%); }
+.peace-box.takes { background: linear-gradient(135deg, rgba(213,224,217,0.15) 0%, rgba(225,230,234,0.10) 100%); }
+.peace-box-label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--wine); margin-bottom: 0.6rem; }
+.ritual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin: 1.5rem 0; }
+.ritual-chip { padding: 0.9rem 1rem; border-radius: var(--radius-md); text-align: center; font-family: var(--serif); font-size: 1.05rem; font-weight: 500; color: var(--wine-deep); background: linear-gradient(135deg, rgba(232,206,115,0.20) 0%, rgba(213,224,217,0.15) 100%); border: 1px solid rgba(200,155,60,0.20); transition: all 0.3s var(--ease); }
+.ritual-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(127,154,142,0.20); }
+.spread-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+.tarot-card { position: relative; aspect-ratio: 2.5/3.5; border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: all 0.5s var(--ease); border: 1px solid rgba(200,155,60,0.25); }
+.tarot-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(47,93,78,0.10) 0%, rgba(232,206,115,0.10) 50%, rgba(127,154,142,0.10) 100%); background-size: 400% 400%; animation: holoShift 8s ease infinite; z-index: 1; }
+@keyframes holoShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.tarot-card-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 1.25rem 0.75rem; text-align: center; background: linear-gradient(180deg, rgba(248,248,244,0.94) 0%, rgba(238,242,239,0.90) 50%, rgba(248,248,244,0.94) 100%); }
+.tarot-card-num { font-family: var(--serif); font-size: 2rem; font-style: italic; color: var(--gold); line-height: 1; margin-bottom: 0.5rem; }
+.tarot-card-label { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; color: var(--wine-deep); line-height: 1.3; }
+.tarot-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(127,154,142,0.30); border-color: var(--gold); }
+.affirmation { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--wine); padding: 0.75rem 0 0.75rem 1.25rem; border-left: 2px solid var(--gold); margin-bottom: 1rem; line-height: 1.5; }
+.btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; color: #F8F8F4; background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%); border: none; border-radius: var(--radius-pill); padding: 0.8rem 2rem; cursor: pointer; transition: all 0.4s var(--ease); box-shadow: 0 4px 16px rgba(47,93,78,0.25); text-decoration: none; }
+.btn-primary:hover { background: linear-gradient(135deg, var(--wine-lt) 0%, var(--wine) 100%); box-shadow: 0 6px 24px rgba(47,93,78,0.35); transform: translateY(-1px); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--ink-dim); background: none; border: none; padding: 0.5rem 0; cursor: pointer; transition: color 0.3s ease; }
+.btn-ghost:hover { color: var(--wine); }
+.callout-warm { background: linear-gradient(135deg, rgba(47,93,78,0.10) 0%, rgba(232,206,115,0.10) 50%, rgba(127,154,142,0.08) 100%); border: 1px solid rgba(47,93,78,0.18); border-radius: var(--radius-lg); padding: 2rem; margin: 1.5rem 0; text-align: center; }
+.callout-warm h3 { color: var(--wine-deep); font-family: var(--serif); font-size: 1.5rem; font-style: italic; }
+.callout-warm p { color: var(--ink-dim); font-size: 0.9rem; }
+.callout-warm .date-badge { display: inline-block; padding: 0.4rem 1rem; background: rgba(47,93,78,0.10); border: 1px solid rgba(47,93,78,0.20); border-radius: var(--radius-pill); font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; color: var(--wine); margin-bottom: 1rem; }
+.quote-block { text-align: center; padding: 2rem; margin: 2rem 0; background: linear-gradient(135deg, rgba(213,224,217,0.20) 0%, rgba(232,206,115,0.10) 100%); border-radius: var(--radius-lg); border: 1px solid rgba(127,154,142,0.25); }
+.quote-text { font-family: var(--serif); font-size: 1.5rem; font-style: italic; color: var(--wine-deep); line-height: 1.4; margin-bottom: 0.5rem; }
+.quote-attr { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold-dk); font-weight: 500; }
+.download-bar { background: linear-gradient(135deg, rgba(232,206,115,0.15) 0%, rgba(127,154,142,0.15) 100%); border: 1px solid rgba(200,155,60,0.25); border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; margin: 2rem 0; }
+.download-bar p { font-size: 0.85rem; color: var(--ink-dim); margin-bottom: 0.75rem; }
+.footer { text-align: center; padding: 2.5rem 1.5rem 2rem; margin-top: 3rem; border-top: 1px solid rgba(127,154,142,0.20); }
+.footer-brand { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--wine); margin-bottom: 0.75rem; }
+.footer a { color: var(--wine); text-decoration: none; font-family: var(--sans); font-size: 0.8rem; font-weight: 500; }
+.footer a:hover { color: var(--wine-deep); }
+.footer-copy { font-family: var(--sans); font-size: 0.7rem; color: var(--ink-faint); margin-top: 0.75rem; }
+.petal-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.mobile-header { display: none; position: fixed; top: 0; left: 0; right: 0; height: 56px; background: rgba(248,248,244,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(127,154,142,0.15); z-index: 200; align-items: center; padding: 0 1rem; }
+.hamburger { background: none; border: none; font-size: 1.5rem; color: var(--wine); cursor: pointer; padding: 0.5rem; }
+.mobile-title { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--wine-deep); margin-left: 0.5rem; }
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(28,38,35,0.3); z-index: 99; }
+@media (max-width: 768px) {
+  .mobile-header { display: flex; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s var(--ease); z-index: 200; }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main-content { margin-left: 0; padding: 72px 1.25rem 2rem; }
+  h1 { font-size: 2rem; } .hero h1 { font-size: 2.2rem; } h2 { font-size: 1.5rem; }
+  .spread-container { grid-template-columns: repeat(2, 1fr); }
+  .vibration-row { flex-direction: column; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } .hero-orb { animation: none; opacity: 0.8; } .hero-orb-ring-outer { animation: none; } }
+
+.spread-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+.spread-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; width: 100%; max-width: 300px; justify-self: center; }
+.spread-side-title { grid-column: 1 / -1; text-align: center; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: var(--wine); }
+.spread-side .tarot-card.center { grid-column: 1 / -1; width: calc(50% - 0.425rem); justify-self: center; }
+.step-card { position: relative; }
+.step-label { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: var(--gold-dk); margin-bottom: 0.35rem; }
+.step-list { margin: 0 0 1rem 1.1rem; }
+.step-list li { margin-bottom: 0.3rem; }
+.line-input { width: 100%; padding: 0.55rem 0.85rem; font-family: var(--sans); font-size: 14px; color: var(--ink); background: rgba(248,248,244,0.6); border: none; border-bottom: 1.5px solid rgba(127,154,142,0.45); transition: all 0.3s var(--ease); }
+.line-input::placeholder { color: var(--rose); font-style: italic; font-size: 0.82rem; }
+.line-input:focus, .task-check:focus-visible, .nav-item:focus-visible, .btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.line-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+.line-row label.tag { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--gold-dk); min-width: 4.5rem; }
+.ouch { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--ink-faint); white-space: nowrap; }
+.ouch input { accent-color: var(--wine); }
+.dream-entry { border-top: 1px solid rgba(127,154,142,0.3); padding-top: 1rem; margin-top: 1rem; }
+.dream-entry:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.dream-date { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dk); font-weight: 600; }
+.dream-entry dt { font-family: var(--serif); font-style: italic; color: var(--wine); margin-top: 0.5rem; }
+.dream-entry dd { white-space: pre-wrap; margin: 0; font-size: 0.9rem; }
+.dream-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 0.75rem; }
+.confirm-row { display: inline-flex; gap: 0.75rem; align-items: center; font-size: 0.8rem; color: var(--wine); }
+@media (max-width: 768px) { .spread-wrap { grid-template-columns: 1fr; } .main-content { padding-left: 16px; padding-right: 16px; } }
+.next-row { display: flex; justify-content: flex-end; margin-top: 2rem; }
+.bingo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+.bingo-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.75rem; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(232,206,115,0.18) 0%, rgba(213,224,217,0.22) 100%); border: 1.5px solid rgba(200,155,60,0.25); font-family: var(--serif); font-size: 1.05rem; font-weight: 600; line-height: 1.25; color: var(--wine-deep); cursor: pointer; transition: all 0.3s var(--ease); }
+.bingo-cell small { display: block; font-family: var(--sans); font-size: 0.68rem; font-weight: 400; color: var(--ink-faint); margin-top: 0.35rem; line-height: 1.35; }
+.bingo-cell:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(127,154,142,0.25); }
+.bingo-cell:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.bingo-cell.done { background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%); color: #F8F8F4; border-color: var(--wine-deep); }
+.bingo-cell.done small { color: rgba(248,248,244,0.8); }
+.bingo-cell.done::after { content: '\2713'; display: block; font-size: 1.2rem; margin-top: 0.3rem; color: var(--gold-lt); }
+.bingo-count { text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--wine); }
+.choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.choice { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; padding: 0.45rem 1rem; border-radius: var(--radius-pill); border: 1.5px solid rgba(47,93,78,0.3); background: rgba(248,248,244,0.7); color: var(--ink-dim); cursor: pointer; transition: all 0.25s var(--ease); }
+.choice.on { background: var(--wine); color: #F8F8F4; border-color: var(--wine); }
+.choice:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.vision-grid .card { margin-bottom: 0; padding: 1.25rem; }
+.vision-grid h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.vision-grid .journal-area { min-height: 90px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.cols3 .journal-area { min-height: 160px; }
+.col-label { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--wine); margin-bottom: 0.4rem; }
+.arrow-spread { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, auto); gap: 0.75rem; margin: 2rem 0; align-items: center; }
+.arrow-spread .tarot-card-label { font-size: 0.85rem; }
+.arrow-spread .tarot-card-num { font-size: 1.6rem; }
+.leaf-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+@media (max-width: 768px) { .vision-grid, .cols3 { grid-template-columns: 1fr; } .bingo-cell { font-size: 0.9rem; padding: 0.5rem; } .bingo-cell small { display: none; } .arrow-spread { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; } .arrow-spread .tarot-card { grid-column: auto !important; grid-row: auto !important; } .arrow-spread .tarot-card:first-child { grid-column: 1 / -1 !important; width: calc(50% - 0.375rem); justify-self: center; } }
+h1, h2, h3 { text-wrap: balance; }
+.progress { position: sticky; top: 0; z-index: 50; max-width: 740px; margin: 0 auto 2rem; padding: 0.75rem 0; background: linear-gradient(180deg, var(--bg2) 70%, transparent); }
+.progress-label { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wine); font-weight: 500; margin-bottom: 0.4rem; }
+.progress-track { height: 4px; border-radius: 4px; background: rgba(47,93,78,0.12); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--wine), var(--gold)); transition: width 0.5s var(--ease); }
+.mountain { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin: 2rem auto; max-width: 560px; }
+.mountain .tarot-card-label { font-size: 0.85rem; }
+.mountain .tarot-card-num { font-size: 1.6rem; }
+.repeat-list { list-style: none; margin: 0; }
+.repeat-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(127,154,142,0.25); font-family: var(--serif); font-size: 1.05rem; color: var(--wine-deep); }
+.repeat-list li span { font-family: var(--sans); font-size: 0.75rem; color: var(--gold-dk); font-weight: 600; white-space: nowrap; }
+@media (max-width: 768px) { .progress { top: 56px; } .mountain { grid-template-columns: repeat(2, 1fr); } .mountain .tarot-card { grid-column: auto !important; grid-row: auto !important; } .mountain .tarot-card:last-child { grid-column: 1 / -1 !important; width: calc(50% - 0.375rem); justify-self: center; } }
+</style><!-- link preview -->
+<meta name="description" content="An interactive Capricorn season workbook for finding your life's work and writing your mission statement. Your reflections save as you write.">
+<link rel="canonical" href="https://sunnysink.github.io/hpts/capricorn-workbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="High Priestess Tarot School">
+<meta property="og:title" content="Capricorn Season Handbook | Aligning with Your Soul's Purpose">
+<meta property="og:description" content="An interactive Capricorn season workbook for finding your life's work and writing your mission statement. Your reflections save as you write.">
+<meta property="og:url" content="https://sunnysink.github.io/hpts/capricorn-workbook/">
+<meta property="og:image" content="https://sunnysink.github.io/hpts/capricorn-workbook/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Capricorn Season Handbook | Aligning with Your Soul's Purpose">
+<meta name="twitter:description" content="An interactive Capricorn season workbook for finding your life's work and writing your mission statement. Your reflections save as you write.">
+<meta name="twitter:image" content="https://sunnysink.github.io/hpts/capricorn-workbook/preview.jpg">
+<!-- /link preview -->
+</head><body>
+<div class="leaf-container" id="snowContainer"></div>
+<div class="mobile-header"><button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button><span class="mobile-title">Capricorn Season Handbook</span></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand"><div class="sidebar-brand-label">Capricorn Season</div><div class="sidebar-brand-title">Aligning with Your Soul's Purpose</div><div class="sidebar-brand-sub">December 21 ~ January 19</div></div>
+  <nav>
+    <button class="nav-item active" onclick="showPage('welcome')"><span class="nav-icon">&#9809;&#xFE0E;</span> Welcome</button>
+    <button class="nav-item" onclick="showPage('cap-energy')"><span class="nav-icon">&#9796;&#xFE0E;</span> Capricorn Energy</button>
+    <button class="nav-item" onclick="showPage('lifes-work')"><span class="nav-icon">&#10022;</span> Finding Your Life's Work</button>
+    <button class="nav-item" onclick="showPage('mission')"><span class="nav-icon">&#9733;</span> My Mission Statement</button>
+    <button class="nav-item" onclick="showPage('solstice')"><span class="nav-icon">&#10052;&#xFE0E;</span> Winter Solstice</button>
+    <button class="nav-item" onclick="showPage('full-moon')"><span class="nav-icon">&#9681;</span> Full Moon in Cancer</button>
+    <button class="nav-item" onclick="showPage('focus')"><span class="nav-icon">&#9673;</span> My Daily Focus</button>
+    <button class="nav-item" onclick="showPage('journal')"><span class="nav-icon">&#9998;</span> Journal &amp; Affirmations</button>
+    <button class="nav-item" onclick="showPage('tarot')"><span class="nav-icon">&#10022;</span> Tarot Spread</button>
+  </nav>
+</aside>
+<main class="main-content">
+<div class="progress" aria-live="polite"><div class="progress-label"><span id="progName">Welcome</span><span id="progNum">1 of 9</span></div><div class="progress-track"><div class="progress-fill" id="progFill"></div></div></div>
+
+<div class="page active" id="page-welcome">
+  <div class="hero"><div class="hero-orb-container"><div class="hero-orb-ring-outer"></div><div class="hero-orb-ring"></div><div class="hero-orb"></div></div><div class="hero-subtitle">Capricorn Season Handbook</div><h1>Aligning with Your Soul's Purpose</h1><div class="hero-dates">December 21 ~ January 19</div></div>
+  <div class="divider"></div>
+  <div class="sign-grid" style="max-width:520px; margin:0 auto 2rem;"><div class="sign-item"><div class="sign-item-icon">&#10022;</div><div class="sign-item-value">Vision</div></div><div class="sign-item"><div class="sign-item-icon">&#9968;&#xFE0E;</div><div class="sign-item-value">Your Soul's Life Work</div></div></div>
+  <p style="font-size:1.05rem; text-align:center; max-width:600px; margin:0 auto 1.5rem;">Capricorn season reminds you that with focus and determination anything is possible! Nothing is out of limits when you commit fully to everything you do.</p>
+  <p style="text-align:center; max-width:600px; margin:0 auto 1.5rem;">Capricorn shows you how to figure out what is worth your energy... and what isn't. You have a mission and a soul mission in this lifetime. When you follow it you can feel energized, content, joyful, and that you are on the right path.</p>
+  <p style="text-align:center; max-width:600px; margin:0 auto 1.5rem;">While Capricorn is typically thought of in relation to careers, this energy is so much deeper than how we create financial wealth. It's about finding what your soul was put here on earth to do and give to others. What legacy would you like to create? What would you like to be known for?</p>
+  <p style="text-align:center; max-width:600px; margin:0 auto 2rem;">Your soul's work can take on many forms... but no matter what, it will always feel good to your soul. Aligning with your soul's work will feel exciting, freeing and motivating!</p>
+  <div class="vibration-row"><div class="vibration-card higher"><div class="vibration-label">Higher Vibrations</div><div class="vibration-tags"><span class="vibration-tag">Ambitious</span><span class="vibration-tag">Responsible</span><span class="vibration-tag">Mature</span></div></div><div class="vibration-card lower"><div class="vibration-label">Lower Vibrations</div><div class="vibration-tags"><span class="vibration-tag">Tragically ambitious</span><span class="vibration-tag">Cold</span><span class="vibration-tag">Distant</span></div></div></div>
+  <div class="callout-warm" style="margin-top:2rem;"><h3>Are you ready to tap into your soul's vision?</h3><p style="margin-bottom:0;">Grab a journal and pen, and let's get started! Move through the pages at your own pace. Everything you write here saves to your device.</p></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('cap-energy')">Next: Capricorn Energy &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-cap-energy">
+  <div class="section-label">A Deeper Look</div><h1>Capricorn Energy</h1>
+  <div class="sign-grid"><div class="sign-item"><div class="sign-item-icon">&#9968;&#xFE0E;</div><div class="sign-item-label">Element</div><div class="sign-item-value">Earth</div></div><div class="sign-item"><div class="sign-item-icon">&#9670;</div><div class="sign-item-label">Modality</div><div class="sign-item-value">Cardinal</div></div><div class="sign-item"><div class="sign-item-icon">&#9796;&#xFE0E;</div><div class="sign-item-label">Ruler</div><div class="sign-item-value">Saturn</div></div><div class="sign-item"><div class="sign-item-icon">&#10052;&#xFE0E;</div><div class="sign-item-label">Season</div><div class="sign-item-value">Winter</div></div><div class="sign-item"><div class="sign-item-icon">&#9809;&#xFE0E;</div><div class="sign-item-label">Depiction</div><div class="sign-item-value">The Goat</div></div></div>
+  <div class="mantra-display"><div class="mantra-label">Mantra</div><div class="mantra-text">I Achieve</div></div>
+  <div class="divider"></div>
+  <p>The cardinal earth sign of Capricorn ushers us into winter. All of life is now seeking safety from the cold, and the ability to survive becomes prominent. Capricorn is a sign of survival, responsibility, capability, initiation, status, and business. It is a sign of achievement, and it teaches us what is truly necessary to survive and thrive on this plane of existence. As a cardinal force of the earth element, it promotes an energetic and confident momentum toward beginning projects that will better the lives of ourselves and others.</p>
+  <p>Capricorn promotes hard work, as well as the initiation into wisdom and skill when we are willing to put in the time and discipline to apply ourselves to a task. Capricorn is the manager of the astrology wheel, and as such it places a strong emphasis on how we manage our own energy for desired results.</p>
+  <p>The ruling planet of Capricorn is Saturn. Saturn is a massive and heavy energy that asks us to face and engage the limitations and challenges that life presents, so we become genuinely resilient and capable in the physical world. Though perhaps one of the most earthly signs, Capricorn is the sign of initiation, because it is where we truly learn how to ground higher spiritual truths into our physical world in a way that brings integrative results. No matter how spiritual we are, if we cannot create a practical application for higher wisdom and spirituality, it becomes useless to us on the ground.</p>
+  <div class="card card-wine"><h3>The Doer and Way Shower</h3><p style="margin-bottom:0;">Capricorn is a doer and a way shower who often becomes so focused on their goals they can come across as distant or cold. Behind that expression is an intensely concentrated individual who is capable of initiating great change for the best of humanity, and will almost certainly rise to that capacity.</p></div>
+  <div class="card" style="text-align:center;"><div class="section-label">Personal Growth Theme</div><p style="font-family:var(--serif); font-size:1.2rem; font-style:italic; color:var(--wine); margin-bottom:0;">Life's Work</p></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('lifes-work')">Next: Finding Your Life's Work &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-lifes-work">
+  <div class="section-label">The Work of Capricorn Season</div><h1>Finding Your Life's Work</h1>
+  <p style="font-size:1.05rem; margin-bottom:2rem;">Five practices for uncovering what your soul came here to do.</p>
+  <div class="card card-rose step-card"><div class="step-label">Practice 1</div><h3>Tap into Creativity</h3><p>Our soul's work can be revealed piece by piece when we make time for creativity. Carve out a sacred space for yourself to explore your creativity. When we allow ourselves to simply be, we open up energetic portals to ideas and intuition. This can be through artistic creations or time doing nothing.</p><div class="prompt-question">Where and when will I make my sacred creative space this season?</div><textarea class="journal-area" id="journal-lw-create" data-key="lw-create" placeholder="My creative space is... I'll go there when..."></textarea><div class="save-indicator" id="save-lw-create">&#10003; Saved</div></div>
+  <div class="card card-gold step-card"><div class="step-label">Practice 2</div><h3>Schedule Your Time Intentionally</h3><p>What is your current relationship with time? Does time feel like pressure? Or does it feel spacious?</p><div class="prompt-question">How does time feel to me right now?</div><textarea class="journal-area" id="journal-lw-time" data-key="lw-time" placeholder="Right now time feels..."></textarea><div class="save-indicator" id="save-lw-time">&#10003; Saved</div><div class="prompt-question" style="margin-top:1rem;">How can I shift my schedule so I feel nourished, expansive, and calm, with time for spaciousness and play?</div><textarea class="journal-area" id="journal-lw-shift" data-key="lw-shift" placeholder="I can shift..."></textarea><div class="save-indicator" id="save-lw-shift">&#10003; Saved</div></div>
+  <div class="card card-wine step-card"><div class="step-label">Practice 3</div><h3>Experiment</h3><p>Think of finding your soul's work as an exploration. Allow yourself to experiment with different things. Schedule regular reflection, and commit to keep experimenting as long as you need to find your soul's work. You are worth it!</p><div class="prompt-question">What felt good and expansive?</div><textarea class="journal-area" id="journal-lw-good" data-key="lw-good" placeholder="What's working..."></textarea><div class="save-indicator" id="save-lw-good">&#10003; Saved</div><div class="prompt-question" style="margin-top:1rem;">What didn't?</div><textarea class="journal-area" id="journal-lw-notgood" data-key="lw-notgood" placeholder="What isn't working..."></textarea><div class="save-indicator" id="save-lw-notgood">&#10003; Saved</div><div class="prompt-question" style="margin-top:1rem;">What needs to shift, or what can I try next?</div><textarea class="journal-area" id="journal-lw-next" data-key="lw-next" placeholder="Next I'll try..."></textarea><div class="save-indicator" id="save-lw-next">&#10003; Saved</div></div>
+  <div class="card card-blush step-card"><div class="step-label">Practice 4</div><h3>Examine Distractions</h3><p>We have so many distractions coming at us at all times from a bunch of different devices. Start seeing everything coming your way as important. As you pay attention to each "distraction," you can tune into it and begin to eliminate the things that really are noise.</p><div class="prompt-question">What's pulling at my attention, and which of it is really noise?</div><textarea class="journal-area" id="journal-lw-distract" data-key="lw-distract" placeholder="What keeps pulling me... what I can let go of..."></textarea><div class="save-indicator" id="save-lw-distract">&#10003; Saved</div><p style="margin-top:1.25rem;">Start thinking of your energy as currency. Remember that what you focus on grows!</p><div class="prompt-question">What would I like to spend my energy on?</div><textarea class="journal-area" id="journal-lw-energy" data-key="lw-energy" placeholder="My energy goes to..."></textarea><div class="save-indicator" id="save-lw-energy">&#10003; Saved</div></div>
+  <div class="card card-rose step-card"><div class="step-label">Practice 5</div><h3>Define Your Mission Statement</h3><p style="margin-bottom:0;">A mission statement can provide a guiding light as you move through your life. When you have a defined mission, decisions are easier. Yours gets its own page next.</p></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('mission')">Next: My Mission Statement &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-mission">
+  <div class="section-label">A Guiding Light</div><h1>My Mission Statement</h1>
+  <p style="font-size:1.05rem; margin-bottom:1.5rem;">Start with your "Why." Answer each question, then put the answers together to create your mission statement.</p>
+  <div class="prompt-block"><div class="prompt-question">Why am I doing what I'm doing?</div><textarea class="journal-area" id="journal-m-why" data-key="m-why" placeholder="I do what I do because..."></textarea><div class="save-indicator" id="save-m-why">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">Why do I want something different?</div><textarea class="journal-area" id="journal-m-different" data-key="m-different" placeholder="I want something different because..."></textarea><div class="save-indicator" id="save-m-different">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What do I want to be known for?</div><textarea class="journal-area" id="journal-m-known" data-key="m-known" placeholder="I want to be known for..."></textarea><div class="save-indicator" id="save-m-known">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What change do I want to see in the world?</div><textarea class="journal-area" id="journal-m-change" data-key="m-change" placeholder="The change I want to see is..."></textarea><div class="save-indicator" id="save-m-change">&#10003; Saved</div></div>
+  <div class="callout-warm"><h3>My Mission Statement</h3><p>Put it all together in your own words.</p><textarea class="journal-area" id="journal-m-statement" data-key="m-statement" placeholder="My mission is..." style="text-align:left; font-family:var(--serif); font-size:1.15rem;"></textarea><div class="save-indicator" id="save-m-statement">&#10003; Saved</div></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('solstice')">Next: Winter Solstice &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-solstice">
+  <div class="section-label">Monday, December 21</div><h1>Welcome Winter Solstice!</h1>
+  <p>No matter where you are located, this is a day of reflection on the past seasons and a time to honor your inner rhythm.</p>
+  <p>The December Solstice and Capricorn season bring a time to return to our center. It's an opportunity to ask ourselves what we need to find our core vibration. It's also a time to reflect on the journey we have traveled this last year and decide what we want to release before a new cycle of life appears. Set aside some time today to honor the flow of nature and the changing seasons.</p>
+  <h2 style="margin-top:1.5rem;">Solstice Rituals</h2>
+  <p style="margin-bottom:0.5rem;">Tap each one you do today.</p>
+  <div class="bingo-grid" id="ritualGrid"></div>
+  <div class="bingo-count" id="ritualCount"></div>
+  <div class="divider"></div>
+  <h2>Winter Solstice Journal</h2>
+  <div class="prompt-block"><div class="prompt-question">Energies I am letting go!</div><textarea class="journal-area" id="journal-sol-release" data-key="sol-release" placeholder="I am letting go of..."></textarea><div class="save-indicator" id="save-sol-release">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What I have learned about myself and others...</div><textarea class="journal-area" id="journal-sol-learned" data-key="sol-learned" placeholder="This year I learned..."></textarea><div class="save-indicator" id="save-sol-learned">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">Things I welcome into my life for 2027</div><textarea class="journal-area" id="journal-sol-welcome" data-key="sol-welcome" placeholder="In 2027 I welcome..."></textarea><div class="save-indicator" id="save-sol-welcome">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">I am grateful for...</div><textarea class="journal-area" id="journal-sol-grateful" data-key="sol-grateful" placeholder="I am grateful for..."></textarea><div class="save-indicator" id="save-sol-grateful">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">I forgive myself for...</div><textarea class="journal-area" id="journal-sol-forgive" data-key="sol-forgive" placeholder="I forgive myself for..."></textarea><div class="save-indicator" id="save-sol-forgive">&#10003; Saved</div></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('full-moon')">Next: Full Moon in Cancer &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-full-moon">
+  <div class="section-label">Full Moon in Cancer</div><h1>Energies of Capricorn + Cancer</h1>
+  <div class="callout-warm"><span class="date-badge">WEDNESDAY, DECEMBER 23</span><h3>What Do You Need This Year?</h3><p style="margin-bottom:0;">Ask yourself, and be ready for an honest answer.</p></div>
+  <p>Cancer is the sign of the great Mother. It teaches us to mother ourselves. Emotions and intuition are heightened on this Full Moon, and it can feel like a roller coaster as we ride the waves of energy it brings. It's important to give yourself space and time to feel. Gift yourself moments of silence when you can cry, process, and allow your feelings to come up.</p>
+  <p>It can be easy to ignore or suppress your emotions at this time of year. The hustle and bustle of the holidays gives us an easy escape. Now is the time to settle your energy, honor yourself, and give yourself the attention you deserve.</p>
+  <p>Let this Full Moon illuminate your resounding yeses through your emotions and heart. This process starts with sitting with your feelings and having a conversation with them. Learn about your heart this Full Moon. What does it need? What do you need to feel supported?</p>
+  <p>This Moon is a time to stand up and ask for what you need to feel supported, held, and seen.</p>
+  <div class="vibration-row" style="margin-bottom:2rem;"><div class="vibration-card higher"><div class="vibration-label">Cancer Higher</div><div class="vibration-tags"><span class="vibration-tag">Nurturing</span><span class="vibration-tag">Comforting</span><span class="vibration-tag">Supportive</span></div></div><div class="vibration-card lower"><div class="vibration-label">Cancer Lower</div><div class="vibration-tags"><span class="vibration-tag">Moody</span><span class="vibration-tag">Sensitive</span><span class="vibration-tag">Antiquated</span></div></div></div>
+  <h2>Full Moon Journal Questions</h2>
+  <div class="prompt-block"><div class="prompt-question">What restores your energy? This can be anything from a day spent in nature to a night working on a project until 3 a.m.</div><textarea class="journal-area" id="journal-moon1" data-key="moon1" placeholder="I feel restored when..."></textarea><div class="save-indicator" id="save-moon1">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What depletes your energy?</div><textarea class="journal-area" id="journal-moon2" data-key="moon2" placeholder="I feel depleted when..."></textarea><div class="save-indicator" id="save-moon2">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">When you feel depleted, what affects your intuition?</div><textarea class="journal-area" id="journal-moon3" data-key="moon3" placeholder="When I'm depleted, my intuition..."></textarea><div class="save-indicator" id="save-moon3">&#10003; Saved</div></div>
+  <div class="callout-warm" style="margin-top:2rem;"><h3>To Do on the Full Moon</h3><p style="font-family:var(--serif); font-size:1.15rem; font-style:italic; color:var(--wine); margin-bottom:1rem;">Ask yourself: "Who do I need to forgive from my past so that I feel whole?"</p><textarea class="journal-area" id="journal-moon4" data-key="moon4" placeholder="I am ready to forgive..." style="text-align:left;"></textarea><div class="save-indicator" id="save-moon4">&#10003; Saved</div></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('focus')">Next: My Daily Focus &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-focus">
+  <div class="section-label">Every Day This Season</div><h1>My Daily Focus</h1>
+  <p style="font-size:1.05rem; margin-bottom:1.5rem;">Complete these two lists daily. Notice the things that stay consistent in the second list over time. These are what you could focus your energy on next year. Let your mind wander and let your dreams filter through.</p>
+  <div class="two-col">
+    <div class="card card-gold" style="margin-bottom:0;"><h3>5 Things I Need to Do Today</h3><div id="needList"></div></div>
+    <div class="card card-rose" style="margin-bottom:0;"><h3>5 Things I Want to Do in My Life</h3><div id="wantList"></div></div>
+  </div>
+  <div class="dream-actions"><button class="btn-primary" onclick="saveFocus()">Save today's lists</button><span class="save-indicator" id="save-focus">&#10003; Saved below</span></div>
+  <h2 style="margin-top:2rem;">Showing Up Again and Again</h2>
+  <p style="font-size:0.9rem;">The life wishes you've written on more than one day.</p>
+  <div class="card card-wine" id="repeatBox"></div>
+  <h2 style="margin-top:2rem;">My Daily Lists This Season</h2>
+  <div class="card" id="focusLog"></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('journal')">Next: Journal &amp; Affirmations &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-journal">
+  <div class="section-label">Reflection</div><h1>Journal &amp; Affirmations</h1>
+  <div class="prompt-block"><div class="prompt-question">What energies are you leaving behind this year?</div><textarea class="journal-area" id="journal-p1" data-key="p1" placeholder="I'm leaving behind..."></textarea><div class="save-indicator" id="save-p1">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What would you like to forgive yourself for?</div><textarea class="journal-area" id="journal-p2" data-key="p2" placeholder="I'd like to forgive myself for..."></textarea><div class="save-indicator" id="save-p2">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What have you learned about yourself and others this year?</div><textarea class="journal-area" id="journal-p3" data-key="p3" placeholder="I learned..."></textarea><div class="save-indicator" id="save-p3">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What are you welcoming into your life this year?</div><textarea class="journal-area" id="journal-p4" data-key="p4" placeholder="I'm welcoming..."></textarea><div class="save-indicator" id="save-p4">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">What do you need to put into place to ensure your success?</div><textarea class="journal-area" id="journal-p5" data-key="p5" placeholder="To ensure my success I need..."></textarea><div class="save-indicator" id="save-p5">&#10003; Saved</div></div>
+  <div class="prompt-block"><div class="prompt-question">Is there anyone who can help you stay accountable to these goals?</div><textarea class="journal-area" id="journal-p6" data-key="p6" placeholder="I can ask..."></textarea><div class="save-indicator" id="save-p6">&#10003; Saved</div></div>
+  <div class="divider"></div>
+  <h2>Affirmations</h2>
+  <div class="affirmation">I only give energy to what's worth my focus.</div>
+  <div class="affirmation">I am strong, I am successful, I am enough.</div>
+  <div class="affirmation">I say "No" to anything not aligned with my vision.</div>
+  <div class="affirmation">All I need is within me.</div>
+  <div class="quote-block"><div class="quote-text">"Be fearless in the pursuit of what sets your soul on fire."</div><div class="quote-attr">Jennifer Lee</div></div>
+  <div class="next-row"><button class="btn-primary" onclick="showPage('tarot')">Next: Tarot Spread &#8594;</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+
+<div class="page" id="page-tarot">
+  <div class="section-label">Celebrate Self and Success!</div><h1>Capricorn Season Tarot Spread</h1>
+  <p>Pull six cards and lay them up the mountain, from where you stand at the base to your goal at the peak. Sit with each one and let its message land before you climb to the next.</p>
+  <div class="mountain">
+    <div class="tarot-card" style="grid-column:1 / span 2; grid-row:3;"><div class="tarot-card-inner"><div class="tarot-card-num">1</div><div class="tarot-card-label">Current Energy</div></div></div>
+    <div class="tarot-card" style="grid-column:3 / span 2; grid-row:3;"><div class="tarot-card-inner"><div class="tarot-card-num">2</div><div class="tarot-card-label">Grounding</div></div></div>
+    <div class="tarot-card" style="grid-column:5 / span 2; grid-row:3;"><div class="tarot-card-inner"><div class="tarot-card-num">3</div><div class="tarot-card-label">What is my "Why"?</div></div></div>
+    <div class="tarot-card" style="grid-column:2 / span 2; grid-row:2;"><div class="tarot-card-inner"><div class="tarot-card-num">4</div><div class="tarot-card-label">How to find my Soul Purpose</div></div></div>
+    <div class="tarot-card" style="grid-column:4 / span 2; grid-row:2;"><div class="tarot-card-inner"><div class="tarot-card-num">5</div><div class="tarot-card-label">Where can I find support?</div></div></div>
+    <div class="tarot-card" style="grid-column:3 / span 2; grid-row:1;"><div class="tarot-card-inner"><div class="tarot-card-num">6</div><div class="tarot-card-label">Goal this Season</div></div></div>
+  </div>
+  <h2>The Cards I Pulled</h2>
+  <div id="spreadFields"></div>
+  <div class="divider"></div>
+  <div class="download-bar"><p>Download all your Capricorn Season reflections, your mission statement, daily lists and spread notes as one file.</p><button class="btn-primary" onclick="downloadAll()">&#11015; Download All My Reflections</button></div>
+  <div class="footer"><div class="footer-brand">High Priestess Tarot School</div><div class="footer-copy">&copy; 2026 S Sink Coaching | Sunny Sink</div></div>
+</div>
+</main>
+</div>
+<script>
+var PAGES=['welcome','cap-energy','lifes-work','mission','solstice','full-moon','focus','journal','tarot'];
+var NAMES=['Welcome','Capricorn Energy',"Finding Your Life's Work",'My Mission Statement','Winter Solstice','Full Moon in Cancer','My Daily Focus','Journal & Affirmations','Tarot Spread'];
+var P='capricorn-';
+function lsGet(k){try{return localStorage.getItem(P+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+function getJSON(k,d){try{var v=JSON.parse(lsGet(k)||'null');return v==null?d:v}catch(e){return d}}
+function setProgress(i){document.getElementById('progName').textContent=NAMES[i];document.getElementById('progNum').textContent=(i+1)+' of '+PAGES.length;document.getElementById('progFill').style.width=((i+1)/PAGES.length*100)+'%'}
+function showPage(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});var pg=document.getElementById('page-'+id);if(pg)pg.classList.add('active');var i=PAGES.indexOf(id);var ns=document.querySelectorAll('.nav-item');if(i>=0&&ns[i])ns[i].classList.add('active');if(i>=0)setProgress(i);window.scrollTo({top:0,behavior:'smooth'});document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+function flash(id){var ind=document.getElementById(id);if(ind){ind.classList.add('visible');clearTimeout(ind._t);ind._t=setTimeout(function(){ind.classList.remove('visible')},2000)}}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function today(){return new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function bindFields(){document.querySelectorAll('[data-key]').forEach(function(el){var k=el.getAttribute('data-key');var v=lsGet(k);if(v)el.value=v;el.addEventListener('input',function(){lsSet(k,el.value);flash('save-'+k)})})}
+function confirmDelete(btn,arr,key,render,noun){var i=+btn.getAttribute('data-del');var box=btn.parentNode;box.innerHTML='<span class="confirm-row">Delete this '+noun+' for good? <button class="btn-ghost" style="color:var(--wine);font-weight:600;">Delete</button><button class="btn-ghost">Keep it</button></span>';var bs=box.querySelectorAll('button');bs[0].onclick=function(){arr.splice(i,1);lsSet(key,JSON.stringify(arr));render()};bs[1].onclick=render}
+
+/* Solstice rituals */
+var RITUALS=['Meditate in the sunshine','Eat plant-based for a day','Write down long-term goals','Listen to nature sounds','Walk in nature','Journal by candlelight','Make a wreath'];
+var rituals=[];
+function loadRituals(){rituals=getJSON('rituals',[]);if(!Array.isArray(rituals)||rituals.length!==RITUALS.length)rituals=RITUALS.map(function(){return 0});renderRituals()}
+function renderRituals(){var g=document.getElementById('ritualGrid');g.innerHTML='';RITUALS.forEach(function(r,i){var c=document.createElement('button');c.className='bingo-cell'+(rituals[i]?' done':'');c.setAttribute('aria-pressed',rituals[i]?'true':'false');c.textContent=r;c.onclick=function(){rituals[i]=rituals[i]?0:1;lsSet('rituals',JSON.stringify(rituals));renderRituals()};g.appendChild(c)});var n=rituals.filter(Boolean).length;document.getElementById('ritualCount').textContent=n===RITUALS.length?'All seven! What a way to welcome winter.':n+' of '+RITUALS.length+' rituals done'}
+
+/* Daily focus */
+var focusLog=[];
+function lineInputs(id,pre,ph){var c=document.getElementById(id);c.innerHTML='';for(var i=0;i<5;i++){var r=document.createElement('div');r.className='value-entry';var k=pre+i;r.innerHTML='<span class="value-num">'+(i+1)+'</span><input type="text" class="value-input" id="journal-'+k+'" data-key="'+k+'" placeholder="'+ph+'" aria-label="'+ph+' '+(i+1)+'">';c.appendChild(r)}}
+function collect(pre){var a=[];for(var i=0;i<5;i++){var v=document.getElementById('journal-'+pre+i).value.trim();if(v)a.push(v)}return a}
+function loadFocus(){focusLog=getJSON('focus-log',[]);if(!Array.isArray(focusLog))focusLog=[];renderFocus()}
+function renderFocus(){var c=document.getElementById('focusLog');if(!focusLog.length){c.innerHTML='<p style="margin:0; color:var(--ink-faint); font-style:italic;">Your saved daily lists will collect here, newest first.</p>'}else{c.innerHTML='';focusLog.forEach(function(d,i){var e=document.createElement('div');e.className='dream-entry';e.innerHTML='<div class="dream-date">'+esc(d.date)+'</div><dl>'+(d.need.length?'<dt>Needed to do today</dt><dd>'+d.need.map(esc).join('\n')+'</dd>':'')+(d.want.length?'<dt>Want to do in my life</dt><dd>'+d.want.map(esc).join('\n')+'</dd>':'')+'</dl><div class="dream-actions"><button class="btn-ghost" data-del="'+i+'">Delete these lists</button></div>';c.appendChild(e)});c.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){confirmDelete(b,focusLog,'focus-log',renderFocus,'day')})})}
+var counts={},label={};focusLog.slice().reverse().forEach(function(d){var seen={};d.want.forEach(function(w){var k=w.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();if(!k||seen[k])return;seen[k]=1;counts[k]=(counts[k]||0)+1;if(!label[k])label[k]=w})});var rep=Object.keys(counts).filter(function(k){return counts[k]>1}).sort(function(a,b){return counts[b]-counts[a]});var rb=document.getElementById('repeatBox');rb.innerHTML=rep.length?'<ul class="repeat-list">'+rep.map(function(k){return '<li>'+esc(label[k])+'<span>'+counts[k]+' days</span></li>'}).join('')+'</ul>':'<p style="margin:0; color:var(--ink-faint); font-style:italic;">Once the same wish shows up on more than one day, it lands here.</p>'}
+function saveFocus(){var d={date:today(),need:collect('need'),want:collect('want')};if(!d.need.length&&!d.want.length)return;focusLog.unshift(d);lsSet('focus-log',JSON.stringify(focusLog));for(var i=0;i<5;i++){['need','want'].forEach(function(p){document.getElementById('journal-'+p+i).value='';lsSet(p+i,'')})}renderFocus();flash('save-focus')}
+
+/* Spread */
+var SPREAD=['Current Energy','Grounding','What is my "Why"?','How to find my Soul Purpose','Where can I find support?','Goal this Season'];
+function renderSpread(){var c=document.getElementById('spreadFields');c.innerHTML='';SPREAD.forEach(function(s,i){var k='card'+(i+1);var b=document.createElement('div');b.className='prompt-block';b.innerHTML='<div class="prompt-question">'+(i+1)+'. '+esc(s)+'</div><input type="text" class="line-input" id="journal-'+k+'-name" data-key="'+k+'-name" placeholder="The card I pulled..."><textarea class="journal-area" id="journal-'+k+'" data-key="'+k+'" placeholder="The message I received..." style="margin-top:0.6rem; min-height:90px;"></textarea><div class="save-indicator" id="save-'+k+'">&#10003; Saved</div><div class="save-indicator" id="save-'+k+'-name" style="display:none"></div>';c.appendChild(b)})}
+
+async function downloadAll(){var L=[];L.push('========================================');L.push('  CAPRICORN SEASON REFLECTIONS');L.push("  Aligning with Your Soul's Purpose");L.push('========================================\n');
+function one(it){var v=lsGet(it[0])||'';L.push(it[1]+':');L.push(v||'(not yet written)');L.push('')}
+function sec(t,items){L.push('--- '+t+' ---\n');items.forEach(one);L.push('')}
+sec("FINDING YOUR LIFE'S WORK",[['lw-create','My sacred creative space'],['lw-time','How time feels right now'],['lw-shift','How I can shift my schedule'],['lw-good','What felt good and expansive'],['lw-notgood',"What didn't"],['lw-next','What I will try next'],['lw-distract','Distractions, and what is really noise'],['lw-energy','Where I want to spend my energy']]);
+sec('MY MISSION STATEMENT',[['m-why','Why I do what I do'],['m-different','Why I want something different'],['m-known','What I want to be known for'],['m-change','The change I want to see in the world'],['m-statement','MY MISSION STATEMENT']]);
+L.push('--- WINTER SOLSTICE ---\n');RITUALS.forEach(function(r,i){L.push((rituals[i]?'[x] ':'[ ] ')+r)});L.push('');
+sec('WINTER SOLSTICE JOURNAL',[['sol-release','Energies I am letting go'],['sol-learned','What I have learned about myself and others'],['sol-welcome','Things I welcome into my life for 2027'],['sol-grateful','I am grateful for'],['sol-forgive','I forgive myself for']]);
+sec('FULL MOON IN CANCER',[['moon1','What restores my energy'],['moon2','What depletes my energy'],['moon3','What affects my intuition when I am depleted'],['moon4','Who I need to forgive to feel whole']]);
+L.push('--- MY DAILY FOCUS ---\n');if(!focusLog.length)L.push('(no lists saved yet)\n');focusLog.slice().reverse().forEach(function(d){L.push(d.date);if(d.need.length)L.push('Need to do today: '+d.need.join('; '));if(d.want.length)L.push('Want to do in my life: '+d.want.join('; '));L.push('')});L.push('');
+sec('JOURNAL PROMPTS',[['p1','Energies I am leaving behind'],['p2','What I would like to forgive myself for'],['p3','What I learned about myself and others'],['p4','What I am welcoming in'],['p5','What I need in place to ensure my success'],['p6','Who can help me stay accountable']]);
+L.push('--- TAROT SPREAD ---\n');SPREAD.forEach(function(s,i){var k='card'+(i+1);L.push((i+1)+'. '+s+': '+(lsGet(k+'-name')||'(no card recorded)'));var m=lsGet(k);if(m)L.push(m);L.push('')});
+L.push('========================================');L.push('  High Priestess Tarot School');L.push('========================================');
+var txt=L.join('\n');try{var dl=await (window.claude&&claude.use?claude.use('downloads'):null);if(dl){await dl.save({filename:'Capricorn-Season-Reflections.txt',data:txt});return}}catch(e){if(e&&e.code==='declined')return;}
+var b=new Blob([txt],{type:'text/plain'});var u=URL.createObjectURL(b);var a2=document.createElement('a');a2.href=u;a2.download='Capricorn-Season-Reflections.txt';document.body.appendChild(a2);a2.click();document.body.removeChild(a2);URL.revokeObjectURL(u)}
+
+/* Snow, with the odd gold glint */
+function initSnow(){var c=document.getElementById('snowContainer');var st=document.createElement('style');st.textContent='@keyframes sf{0%{transform:translateY(-30px) translateX(0) rotate(0deg);opacity:0}10%{opacity:0.85}50%{transform:translateY(50vh) translateX(-20px) rotate(90deg)}100%{transform:translateY(108vh) translateX(15px) rotate(180deg);opacity:0}}';document.head.appendChild(st);
+function flake(){var p=document.createElement('div');var w=10+Math.random()*12;var col=Math.random()<0.15?'#C89B3C':'#8FA3B8';p.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="'+w+'" height="'+w+'"><g stroke="'+col+'" stroke-width="1.4" stroke-linecap="round" opacity="0.8"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/></g></svg>';Object.assign(p.style,{position:'absolute',left:Math.random()*100+'%',top:'-30px',opacity:'0',pointerEvents:'none',animation:'sf '+(15+Math.random()*10)+'s linear forwards'});c.appendChild(p);setTimeout(function(){p.remove()},26000)}
+for(var i=0;i<6;i++)setTimeout(flake,Math.random()*6000);setInterval(flake,2600+Math.random()*1500)}
+
+document.addEventListener('DOMContentLoaded',function(){renderSpread();lineInputs('needList','need','I need to...');lineInputs('wantList','want','I want to...');bindFields();loadRituals();loadFocus();setProgress(0);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)initSnow()});
+</script>
+</body></html>
