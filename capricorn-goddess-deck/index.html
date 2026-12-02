@@ -11,10 +11,10 @@
 <style>
 /* VOICE occasion, hushed: a ritual pack for the longest nights
    IDEA a climb up a frozen mountain to the crown, ten steps for the tenth sign
-   PICTURE the goddess on her throne, with a silver hourglass you hold to draw
+   PICTURE the frosted hourglass you hold to draw
    COLOUR charcoal night, slate blue, frost silver, one garnet accent
    TYPE Marcellus display + EB Garamond text
-   LAYOUT laptop: goddess left, title and hourglass right; phone: goddess band, then title, hourglass */
+   LAYOUT title, dates and the hourglass centred on the first screen, the drawn card below */
 :root {
   color-scheme: dark;
   --night: #14171C; --night-2: #1B2027; --slate: #4B5D70; --slate-deep: #2A3440;
@@ -56,7 +56,7 @@ section { padding-block: clamp(56px, 9vw, 104px); scroll-margin-top: 64px; posit
 .nav-links a:hover { color: var(--snow); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(28px, 5vw, 56px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-block: clamp(40px, 7vw, 80px) clamp(28px, 5vw, 56px); }
 .goddess { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 2 / 3; max-height: 78vh; justify-self: center; width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.9), 0 0 0 1px var(--frost-faint); }
 .goddess img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .goddess::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, rgba(20,23,28,0.55)); }
@@ -64,7 +64,7 @@ section { padding-block: clamp(56px, 9vw, 104px); scroll-margin-top: 64px; posit
 .hero h1 { font-family: var(--display); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 0.98; letter-spacing: -0.02em; }
 .hero .sub { font-family: var(--sc); font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0.32em; padding-left: 0.32em; color: var(--ice); }
 .tagline { margin: 10px 0 4px; color: var(--frost); font-size: 1.12rem; font-style: italic; }
-.glass-btn { position: relative; width: min(230px, 56vw); aspect-ratio: 1; margin: 16px auto 0; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; display: block; }
+.glass-btn { position: relative; width: min(290px, 64vw); aspect-ratio: 1; margin: 16px auto 0; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; display: block; }
 .glass-halo { position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(184,202,214,0.26), transparent 70%); animation: halo 6s ease-in-out infinite; transition: transform .8s var(--ease); }
 .glass-btn.holding .glass-halo { transform: scale(1.18); }
 @keyframes halo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
@@ -195,7 +195,7 @@ footer .f-mark { font-family: var(--display); font-size: 1.5rem; color: var(--sn
   .nav-mark { display: none; }
   .goddess { aspect-ratio: 4 / 3; }
   .hero { gap: 18px; }
-  .glass-btn { width: min(170px, 46vw); }
+  .glass-btn { width: min(240px, 64vw); }
   .nav .wrap { justify-content: center; }
   .nav-links { gap: 16px; justify-content: center; }
   .climb { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -237,7 +237,6 @@ footer .f-mark { font-family: var(--display); font-size: 1.5rem; color: var(--sn
 </nav>
 
 <header class="hero wrap" id="top">
-  <div class="goddess"><img src="hero.webp" alt="The Capricorn Goddess on a frosted stone throne in a hall of ice"></div>
   <div class="hero-text">
     <span class="label">Ten cards for Capricorn season</span>
     <h1>Capricorn Goddess</h1>
